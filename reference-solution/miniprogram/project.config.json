@@ -1,0 +1,17 @@
+{
+  "description": "云朵点单 · 小程序接口联调评测题（虚构演示项目）",
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "runtime.js" }
+    ]
+  },
+  "setting": {
+    "es6": true,
+    "minified": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "appid": "touristappid",
+  "projectname": "yunduo-order-miniprogram",
+  "miniprogramRoot": "./"
+}

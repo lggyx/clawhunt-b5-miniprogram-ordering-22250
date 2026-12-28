@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="tabs">
+    <view
+      wx:for="{{['all', 'pending_payment', 'paid', 'preparing', 'ready', 'completed', 'cancelled']}}"
+      wx:key="*this"
+      class="tab {{status === item ? 'active' : ''}}"
+      bindtap="changeStatus"
+      data-status="{{item}}"
+    >{{item}}</view>
+  </view>
+  <view class="order" wx:for="{{orders}}" wx:key="id">
+    <view class="order-head">
+      <text>{{item.id}}</text>
+      <text class="status">{{item.status}}</text>
+    </view>
+    <view wx:for="{{item.items}}" wx:for-item="line" wx:key="item_id" class="line">
+      {{line.name}} x {{line.quantity}}
+    </view>
+    <view class="price">合计 ￥{{item.total_amount / 100}}</view>
+    <view class="actions">
+      <button wx:if="{{item.status === 'pending_payment'}}" size="mini" bindtap="payOrder" data-id="{{item.id}}">去支付</button>
+      <button wx:if="{{item.status === 'pending_payment'}}" size="mini" bindtap="cancelOrder" data-id="{{item.id}}">取消</button>
+      <button wx:if="{{item.status === 'ready'}}" size="mini" bindtap="confirmOrder" data-id="{{item.id}}">确认收货</button>
+    </view>
+  </view>
+  <view wx:if="{{loadingMore}}">加载中...</view>
+  <view wx:if="{{!hasMore && orders.length > 0}}">没有更多了</view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+</view>

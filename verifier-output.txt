@@ -1,0 +1,57 @@
+=== 验收对象: reference-solution/server.js ===
+PASS  健康检查: GET /api/health 200 且字段完整
+PASS  目录: 默认分页 page=1/page_size=5/total=12/total_pages=3 且按 id 升序
+PASS  目录: 第 2/3 页切片正确且越界页返回空数组
+PASS  目录: category=coffee 返回 4 条且非法分类 422 INVALID_PARAMS
+PASS  目录: 搜索 q 大小写不敏感（dirty→1 条，拿铁→4 条）
+PASS  目录: 分页参数非法（page=0/abc，page_size=0/51）→ 422 INVALID_PARAMS
+PASS  目录: 商品详情 D-1001 与不存在 404 NOT_FOUND
+PASS  登录: 缺 code 或空白 code → 422 VALIDATION_ERROR
+PASS  登录: 演示 code 返回 token/refreshToken 与 u-demo
+PASS  鉴权: refresh 轮换令牌，旧 refresh 失效，旧 access 返回 TOKEN_EXPIRED
+PASS  鉴权: expire-access 使 access 立即过期，refresh 仍可恢复
+PASS  鉴权: logout 后 refresh 失效且 access 不可用
+PASS  鉴权: 未带令牌访问受保护接口 → 401 UNAUTHORIZED
+PASS  购物车: 空视图 → 加购累加 → PATCH 改数量，金额同步
+PASS  购物车: 不存在商品 404、非法数量 422、超库存 409 OUT_OF_STOCK
+PASS  购物车: 删除条目、重复删除 404、清空购物车
+PASS  购物车合并: 数量相加、库存截断 capped、未知商品忽略、汇总正确
+PASS  下单: 空购物车 CART_EMPTY、缺 Idempotency-Key 422、note 超 100 字 422
+PASS  下单: 201 创建 pending_payment 订单，库存扣减、购物车清空
+PASS  幂等: 同 key 同 note 重放返回 200 同订单，不重复扣库存
+PASS  幂等: 同 key 不同 note → 409 IDEMPOTENCY_CONFLICT
+PASS  幂等: 并发同 key 下单恰好一个 201 一个 200，同一订单
+PASS  状态机: 支付→接单→备餐→完成 全链路，非法流转 422，取消待支付恢复库存
+PASS  订单列表: 演示用户 7 条，默认分页 5/7/2，按时间倒序，状态过滤与参数校验
+PASS  订单详情: 跨用户访问返回 404，他人列表不包含演示订单
+PASS  并发库存: 两人争抢最后库存恰好一单成功一单 409，取消后库存恢复
+PASS  错误体: 未知路由 404 NOT_FOUND，非法 JSON 422 VALIDATION_ERROR
+PASS  App: login 走 wx.login→登录接口，写入会话与购物车角标
+PASS  App: 登录时合并本地游客购物车并清空本地 cart
+PASS  request: 自动注入 Bearer token，loading 1 次 show / 1 次 hide
+PASS  request: 两个并发请求共享 loading 计数（1 show / 1 hide）
+PASS  request: 4xx 统一错误体映射为 code/statusCode 且不重试
+PASS  request: 5xx 按 retry 次数重试，耗尽后返回 SERVER_ERROR
+PASS  request: 网络错误按 retry 重试，未配置 retry 时映射 NETWORK_ERROR
+PASS  request: access 过期后单次刷新并重放原请求，新 token 生效
+PASS  request: 并发 401 只触发一次 refresh，两个请求均成功
+PASS  request: 刷新失败清除会话、跳转登录页并以 UNAUTHORIZED 拒绝
+PASS  点单页: onLoad 加载分类与首页 5 条，分页字段正确（游客）
+PASS  点单页: 上拉加载更多追加第 2/3 页，加载完不再请求且 12 条不重不漏
+PASS  点单页: 切换分类重置分页并按 category 重新拉取（coffee 4 条 / tea 3 条）
+PASS  点单页: 下拉刷新回到第 1 页并调用 stopPullDownRefresh
+PASS  点单页: 游客加购写入本地 cart 并累加数量，不调用服务端购物车接口
+PASS  点单页: 登录后加购同步服务端，超库存返回 OUT_OF_STOCK 且角标不变
+PASS  购物车页: 游客视图由本地 cart + 商品目录合成，增减删改与金额联动
+PASS  购物车页: 登录后先合并本地购物车并清空本地 cart，展示合并结果
+PASS  购物车页: 登录态增减/删除/清空走服务端并同步角标
+PASS  购物车页: 提交订单生成幂等键、清空购物车并跳转订单页
+PASS  购物车页: 下单遇 5xx 保留幂等键，重试复用同一 Idempotency-Key 且只生成一单
+PASS  购物车页: 复用已存在的 pending_order_key 命中服务端幂等，不重复下单
+PASS  订单页: 演示用户 onLoad 加载 7 条订单首页 5 条，按时间倒序
+PASS  订单页: 上拉加载第 2 页共 7 条，加载完不再请求且不重不漏
+PASS  订单页: 切换状态筛选重置分页（pending_payment 2 条 / completed 1 条）
+PASS  订单页: 支付/取消/确认收货走状态机并更新列表，非法操作返回 INVALID_TRANSITION
+PASS  订单页: 下拉刷新重新拉取服务端最新状态并调用 stopPullDownRefresh
+
+=== 结果（reference-solution/server.js）：54 passed, 0 failed ===

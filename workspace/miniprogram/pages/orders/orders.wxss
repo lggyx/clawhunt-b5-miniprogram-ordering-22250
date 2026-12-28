@@ -1,0 +1,44 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.tab {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #555555;
+  font-size: 24rpx;
+}
+
+.tab.active {
+  background: #2f6f4e;
+  color: #ffffff;
+}
+
+.order {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.error {
+  color: #c0392b;
+  margin-top: 16rpx;
+}

@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="title">云朵点单</view>
+  <view class="subtitle">登录后同步购物车与订单</view>
+  <button type="primary" bindtap="handleLogin" loading="{{logging}}">微信一键登录</button>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+</view>

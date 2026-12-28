@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarTitleText": "云朵点单",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f5f2"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

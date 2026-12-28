@@ -1,0 +1,11 @@
+{
+  "name": "yunduo-order-miniprogram-skeleton",
+  "version": "1.0.0",
+  "private": true,
+  "description": "云朵点单 · 微信小程序接口联调初始骨架（零依赖 Node 契约服务 + 小程序运行时模拟器）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node tests/smoke.js"
+  }
+}

@@ -1,0 +1,14 @@
+page {
+  background: #f7f5f2;
+  color: #2b2b2b;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.price {
+  color: #c2571a;
+  font-weight: 600;
+}

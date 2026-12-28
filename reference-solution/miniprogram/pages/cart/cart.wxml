@@ -1,0 +1,19 @@
+<view class="container">
+  <view wx:if="{{items.length === 0}}" class="empty">购物车是空的，去点单页逛逛吧</view>
+  <view class="item" wx:for="{{items}}" wx:key="item_id">
+    <view class="name">{{item.name}}</view>
+    <view class="price">￥{{item.price / 100}}</view>
+    <view class="stepper">
+      <button size="mini" bindtap="decrease" data-id="{{item.item_id}}">-</button>
+      <text class="qty">{{item.quantity}}</text>
+      <button size="mini" bindtap="increase" data-id="{{item.item_id}}">+</button>
+      <button size="mini" bindtap="removeItem" data-id="{{item.item_id}}">删除</button>
+    </view>
+  </view>
+  <view class="footer" wx:if="{{items.length > 0}}">
+    <view>共 {{totalCount}} 件，合计 ￥{{totalAmount / 100}}</view>
+    <button bindtap="clearCart">清空</button>
+    <button type="primary" bindtap="submitOrder" loading="{{submitting}}">去结算</button>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+</view>

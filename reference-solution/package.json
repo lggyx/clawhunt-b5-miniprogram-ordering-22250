@@ -1,0 +1,11 @@
+{
+  "name": "yunduo-order-miniprogram-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "云朵点单 · 微信小程序接口联调参考解（页面逻辑 + wx.request 封装 + 零依赖后端契约服务 + 运行时模拟器）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node tests/smoke.js"
+  }
+}
